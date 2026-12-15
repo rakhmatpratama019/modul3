@@ -1,112 +1,180 @@
-# Praktikum Struktur Data --- Minggu 3: Abstract Data Type (ADT)
+<a id="top"></a>
 
-## Identitas
+<div align="center">
 
--   **Mata kuliah:** Struktur Data
--   **Materi:** Abstract Data Type (ADT)
--   **Minggu/Modul:** Modul 3
--   **Nama:** `[Rakhmat Pratama]`
--   **NIM:** `[109082530037]`
--   **Kelas:** `[S1IF-13-01]`
--   **Institusi:** Telkom University
+# 🧩 Laporan Praktikum Struktur Data
+## Modul 3 — Abstract Data Type (ADT)
 
-------------------------------------------------------------------------
+![C++](https://img.shields.io/badge/Bahasa-C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![Modul](https://img.shields.io/badge/Modul-03-8A2BE2?style=for-the-badge)
+![Materi](https://img.shields.io/badge/Materi-ADT-2EA44F?style=for-the-badge)
 
-## Daftar Isi
+| 👤 Nama | 🆔 NIM | 🏫 Kelas |
+|:---:|:---:|:---:|
+| **Rakhmat Pratama** | **109082530037** | **S1IF-13-01** |
 
--   [Pendahuluan](#pendahuluan)
--   [Tujuan Praktikum](#tujuan-praktikum)
--   [Konsep Dasar ADT](#konsep-dasar-adt)
--   [Struktur Direktori](#struktur-direktori)
--   [Bagian A --- Guided](#bagian-a--guided)
-    -   [Deskripsi Soal Guided](#deskripsi-soal-guided)
-    -   [Implementasi Guided](#implementasi-guided)
-    -   [Cara Menjalankan Guided](#cara-menjalankan-guided)
-    -   [Contoh Output Guided](#contoh-output-guided)
--   [Bagian B --- Unguided/Laprak](#bagian-b--unguidedlaprak)
-    -   [Soal 1 --- Data Mahasiswa](#soal-1--data-mahasiswa)
-    -   [Soal 2 --- ADT Pelajaran](#soal-2--adt-pelajaran)
-    -   [Soal 3 --- Array 2D dan Pointer](#soal-3--array-2d-dan-pointer)
--   [Kesimpulan](#kesimpulan)
--   [Daftar Pustaka](#daftar-pustaka)
+**Fakultas Informatika — Telkom University**
 
-------------------------------------------------------------------------
+</div>
 
-## Pendahuluan
+---
 
-Abstract Data Type (ADT) merupakan konsep dalam pemrograman yang
-mendefinisikan suatu tipe data beserta operasi-operasi yang dapat
-dilakukan terhadap tipe data tersebut. ADT memisahkan spesifikasi tipe
-dan operasi dari detail implementasinya. Dalam C++, pemisahan sederhana
-ini dapat dilakukan menggunakan file header (`.h`), file implementasi
-(`.cpp`), dan program utama (`main.cpp`).
+## 📑 Daftar Isi
 
-Pada praktikum ini, konsep ADT diterapkan melalui latihan input data
-mahasiswa, pembuatan ADT mata pelajaran, serta manipulasi array dua
-dimensi dan pointer. Bagian Guided mengikuti contoh dasar pada modul,
-sedangkan bagian Unguided mengerjakan tiga latihan yang diberikan pada
-akhir modul.
+| No | Bagian |
+|:--:|---|
+| 1 | [Pendahuluan](#pendahuluan) |
+| 2 | [Tujuan Praktikum](#tujuan) |
+| 3 | [Dasar Teori](#teori) |
+| 4 | [Struktur Direktori](#direktori) |
+| 5 | [Bagian A — Guided](#guided) |
+| 6 | [Bagian B — Unguided / Laprak](#unguided): [Soal 1](#soal1) · [Soal 2](#soal2) · [Soal 3](#soal3) |
+| 7 | [Kesimpulan](#kesimpulan) |
+| 8 | [Penutup](#penutup) |
+| 9 | [Daftar Pustaka](#pustaka) |
 
-## Tujuan Praktikum
+---
 
-1.  Memahami konsep dan fungsi Abstract Data Type (ADT).
-2.  Memisahkan deklarasi tipe data dan prototype fungsi ke dalam file
-    header.
-3.  Memisahkan implementasi fungsi/prosedur ke dalam file `.cpp`.
-4.  Menggunakan `main.cpp` sebagai program utama untuk menguji ADT.
-5.  Mengolah data menggunakan `struct`, array, fungsi, dan pointer.
-6.  Memahami pertukaran elemen array dua dimensi dan nilai yang ditunjuk
-    oleh pointer.
+<a id="pendahuluan"></a>
+## 📌 Pendahuluan
 
-## Konsep Dasar ADT
+Semakin besar sebuah program, semakin sulit mengelolanya jika seluruh tipe data, fungsi, dan program utama ditulis dalam satu file. *Abstract Data Type* (ADT) membantu mengatasinya dengan mengelompokkan sebuah tipe data bersama operasi-operasinya, lalu memisahkan **spesifikasi** (apa yang dapat dilakukan) dari **implementasi** (bagaimana cara melakukannya).
 
-Pemisahan file yang digunakan pada praktikum ini adalah:
+Pada praktikum ini, konsep ADT diterapkan pada data mahasiswa dan mata pelajaran, serta pada operasi array dua dimensi dan pointer. Bagian **Guided** mengikuti contoh pada modul, sedangkan bagian **Unguided** mengerjakan tiga soal latihan di akhir modul.
 
-  -----------------------------------------------------------------------
-  File                                Peran
-  ----------------------------------- -----------------------------------
-  `.h`                                Mendefinisikan tipe data dan
-                                      mendeklarasikan prototype
-                                      fungsi/prosedur.
+<a id="tujuan"></a>
+## 🎯 Tujuan Praktikum
 
-  `.cpp` (implementasi)               Berisi realisasi atau badan
-                                      fungsi/prosedur yang dideklarasikan
-                                      di header.
+1. Memahami konsep *Abstract Data Type* (ADT) dan penggunaannya dalam pemrograman.
+2. Memisahkan deklarasi tipe data dan prototype fungsi ke dalam file header (`.h`).
+3. Memisahkan realisasi fungsi/prosedur ke dalam file `.cpp`.
+4. Menggunakan `main.cpp` sebagai *driver* untuk menguji ADT.
+5. Mengolah data menggunakan `struct`, array, fungsi, dan pointer.
 
-  `main.cpp`                          Berisi fungsi `main()` untuk
-                                      menjalankan dan menguji
-                                      implementasi ADT.
-  -----------------------------------------------------------------------
+---
 
-`#include` digunakan agar file sumber dapat menggunakan deklarasi yang
-ada pada header. Include guard seperti `#ifndef`, `#define`, dan
-`#endif` mencegah header diproses berulang kali dalam satu unit
-kompilasi.
+<a id="teori"></a>
+## 📘 Dasar Teori
 
-------------------------------------------------------------------------
+### 1. Pengertian ADT
 
-# Bagian A --- Guided
+**ADT** adalah sebuah **TYPE** beserta sekumpulan **PRIMITIF** (operasi dasar) terhadap TYPE tersebut. ADT yang lengkap juga menyertakan definisi **invarian** (kondisi yang harus selalu benar) dan **aksioma** (aturan yang berlaku pada operasinya). ADT merupakan definisi **statik** [1].
 
-## Deskripsi Soal Guided
+Sebuah ADT dapat tersusun dari ADT lain, contohnya:
 
-Latihan Guided mengacu pada contoh ADT mahasiswa dalam modul. Data
-mahasiswa terdiri dari NIM serta dua nilai. Program meminta pengguna
-memasukkan NIM, nilai pertama, dan nilai kedua, kemudian menghitung
-rata-rata kedua nilai tersebut.
+| ADT | Tersusun dari |
+|---|---|
+| Waktu | ADT Jam dan ADT Date |
+| Garis | Dua buah ADT Point |
+| Segi empat | Dua buah Point: *(Top, Left)* dan *(Bottom, Right)* |
 
-Rumus yang digunakan:
+Dalam C/C++, TYPE umumnya diwujudkan dengan `struct`, sedangkan PRIMITIF diwujudkan sebagai fungsi atau prosedur.
 
-\[ `\text{rata-rata}`{=tex} =
-`\frac{\text{nilai1}+\text{nilai2}}{2}`{=tex} \]
+### 2. Kelompok Primitif ADT
 
-Implementasi dipisahkan menjadi `mahasiswa.h`, `mahasiswa.cpp`, dan
-`main.cpp`.
+| No | Kelompok | Kegunaan |
+|:--:|---|---|
+| 1 | Konstruktor / Kreator | Membentuk nilai suatu tipe, biasanya diawali `Make` |
+| 2 | Selector | Mengakses komponen tipe, biasanya diawali `Get` |
+| 3 | Pengubah (*Mutator*) | Mengubah nilai komponen, umumnya diawali `Set` |
+| 4 | Validator | Menguji apakah nilai komponen memenuhi batasan tipe |
+| 5 | Destruktor / Dealokator | Menghapus objek sekaligus memori penyimpanannya |
+| 6 | Baca / Tulis | Antarmuka dengan perangkat input/output |
+| 7 | Operator relasional | Membandingkan nilai (lebih besar, lebih kecil, sama dengan) |
+| 8 | Aritmatika | Operasi hitung terhadap tipe tersebut |
+| 9 | Konversi | Mengubah tipe ADT ke tipe dasar dan sebaliknya |
 
-## Implementasi Guided
+### 3. Pembagian Modul Program
 
-### 1. `mahasiswa.h`
+ADT biasanya terdiri dari dua modul utama dan satu program *driver* [1][2].
 
-``` cpp
+```mermaid
+flowchart LR
+    H["📘 file .h<br/>Spesifikasi type &<br/>prototype primitif"]
+    C["⚙️ file .cpp<br/>Realisasi / body<br/>primitif"]
+    M["▶️ main.cpp<br/>Driver / program utama"]
+    H -->|include| C
+    H -->|include| M
+    C -->|link| E["🖥️ Program .exe"]
+    M -->|compile| E
+```
+
+*Include guard* (`#ifndef`, `#define`, `#endif`) mencegah isi header dimasukkan lebih dari sekali dalam satu unit kompilasi [2].
+
+### 4. Struct
+
+`struct` adalah tipe data bentukan yang menggabungkan beberapa variabel, boleh berbeda tipe, dalam satu nama [3]. Anggotanya diakses dengan operator titik (`.`).
+
+```cpp
+struct mahasiswa {
+    char nim[10];        // menampung maksimal 9 karakter + '\0'
+    int nilai1, nilai2;
+};
+```
+
+### 5. Fungsi, Prosedur, dan Parameter
+
+**Fungsi** mengembalikan sebuah nilai, sedangkan **prosedur** (fungsi `void` dalam C++) menjalankan proses tanpa nilai balik [4].
+
+| Cara melewatkan | Contoh | Pengaruh ke variabel asal |
+|---|---|---|
+| *Pass by value* | `float rata2(mahasiswa m)` | Tidak berubah, fungsi menerima salinan |
+| *Pass by reference* | `void inputMhs(mahasiswa &m)` | Berubah, parameter merujuk ke objek asal |
+| *Pass by pointer* | `void tukarPointer(int *p1, int *p2)` | Berubah jika diubah melalui `*p` |
+
+### 6. Array
+
+Array adalah kumpulan elemen bertipe sama yang menempati memori secara berurutan [5]. Indeksnya dimulai dari `0`. Array dua dimensi dapat dibayangkan sebagai tabel berisi baris dan kolom, misalnya `int arr[3][3]`.
+
+### 7. Pointer
+
+Pointer adalah variabel yang menyimpan **alamat memori** suatu objek [6].
+
+| Operator | Arti | Contoh |
+|:--:|---|---|
+| `&` | Mengambil alamat variabel | `int *p = &a;` |
+| `*` | *Dereferensi*, mengakses nilai pada alamat tersebut | `*p = 50;` |
+
+---
+
+<a id="direktori"></a>
+## 🗂️ Struktur Direktori
+
+```text
+📁 Kode program
+├── 📁 LatihanWeek3
+│   ├── mahasiswa.h
+│   ├── mahasiswa.cpp
+│   └── main.cpp
+└── 📁 LaprakModul3
+    ├── 📁 Soal1   → mahasiswa.h, mahasiswa.cpp, main.cpp
+    ├── 📁 Soal2   → pelajaran.h, pelajaran.cpp, main.cpp
+    └── 📁 Soal3   → arraypointer.h, arraypointer.cpp, main.cpp
+
+📁 Folder laporan
+├── README.md
+├── guided_week3.png
+├── soal1.png
+├── soal2.png
+└── soal3.png
+```
+
+---
+
+<a id="guided"></a>
+# 🟦 Bagian A — Guided
+
+### 📝 Deskripsi
+Program ADT mahasiswa sesuai contoh modul. Pengguna memasukkan NIM dan dua nilai, lalu program menghitung rata-ratanya:
+
+$$\text{rata-rata} = \frac{nilai1 + nilai2}{2}$$
+
+### 💻 Source Code
+
+<details open>
+<summary><b>📄 mahasiswa.h</b></summary>
+
+```cpp
 #ifndef MAHASISWA_H_INCLUDED
 #define MAHASISWA_H_INCLUDED
 
@@ -121,16 +189,12 @@ float rata2(mahasiswa m);
 #endif // MAHASISWA_H_INCLUDED
 ```
 
-**Penjelasan:** - `struct mahasiswa` mendefinisikan tipe data dengan
-atribut `nim`, `nilai1`, dan `nilai2`. - `inputMhs(mahasiswa &m)`
-mendeklarasikan prosedur input. Parameter referensi (`&`) memungkinkan
-data pada objek mahasiswa diisi langsung. - `rata2(mahasiswa m)`
-mendeklarasikan fungsi yang mengembalikan nilai rata-rata bertipe
-`float`.
+</details>
 
-### 2. `mahasiswa.cpp`
+<details open>
+<summary><b>📄 mahasiswa.cpp</b></summary>
 
-``` cpp
+```cpp
 #include <iostream>
 #include "mahasiswa.h"
 
@@ -152,14 +216,12 @@ float rata2(mahasiswa m) {
 }
 ```
 
-**Penjelasan:** - `inputMhs()` meminta NIM dan dua nilai dari
-pengguna. - `rata2()` menjumlahkan kedua nilai, mengubah hasil
-penjumlahan menjadi `float`, lalu membaginya dengan `2`. Dengan
-demikian, hasil rata-rata dapat memiliki angka desimal.
+</details>
 
-### 3. `main.cpp`
+<details open>
+<summary><b>📄 main.cpp</b></summary>
 
-``` cpp
+```cpp
 #include <iostream>
 #include "mahasiswa.h"
 
@@ -175,62 +237,60 @@ int main() {
 }
 ```
 
-**Penjelasan alur program:** 1. Membuat objek `mhs` dengan tipe
-`mahasiswa`. 2. Memanggil `inputMhs(mhs)` untuk mengisi NIM dan dua
-nilai. 3. Memanggil `rata2(mhs)` dan menampilkan hasilnya. 4. Mengakhiri
-program dengan `return 0`.
+</details>
 
-## Cara Menjalankan Guided
+### 🔍 Penjelasan
 
-Buka terminal pada folder `LatihanWeek3`, yaitu folder yang berisi
-ketiga file Guided. Jalankan:
+| Bagian | Fungsi |
+|---|---|
+| `struct mahasiswa` | Menyimpan `nim`, `nilai1`, dan `nilai2` |
+| `inputMhs(mahasiswa &m)` | Prosedur input; referensi `&` membuat data tersimpan di objek asal |
+| `rata2(mahasiswa m)` | Fungsi penghitung rata-rata; `float()` menjaga angka desimal |
+| `main()` | Membuat objek `mhs`, mengisinya, lalu menampilkan rata-rata |
 
-``` powershell
-g++ .\main.cpp .\mahasiswa.cpp -o guided
-.\guided.exe
-```
+> [!NOTE]
+> `char nim[10]` mengikuti contoh modul dan hanya aman untuk NIM sepanjang maksimal 9 karakter.
 
-Jika terminal dibuka dari folder proyek utama, masuk ke folder Guided
-terlebih dahulu:
-
-``` powershell
+### ▶️ Cara Menjalankan
+```powershell
 cd .\LatihanWeek3
 g++ .\main.cpp .\mahasiswa.cpp -o guided
 .\guided.exe
 ```
 
-**Contoh input dan output** (angka input hanya contoh):
-
-``` text
+### 🖥️ Contoh Output
+```text
 input nim 123456789
 input nilai1 = 80
 input nilai2 = 90
 rata-rata = 85
 ```
 
-Nilai rata-rata dihitung sebagai `(80 + 90) / 2 = 85`.
+### 📸 Screenshot
+<p align="center">
+  <img src="guided_week3.png" alt="Screenshot Guided Week 3" width="750"><br>
+  <em>Gambar 1. Screenshot program Guided</em>
+</p>
 
-------------------------------------------------------------------------
+---
 
-# Bagian B --- Unguided/Laprak
+<a id="unguided"></a>
+# 🟩 Bagian B — Unguided / Laprak
 
-Bagian Unguided terdiri dari tiga latihan sesuai soal pada Modul 3.
-Setiap soal disimpan di folder tersendiri dan dikompilasi secara
-terpisah karena masing-masing memiliki `main.cpp`.
+<a id="soal1"></a>
+## 1️⃣ Soal 1 — Data Mahasiswa
 
-## Soal 1 --- Data Mahasiswa
+### 📝 Deskripsi
+Program menyimpan maksimal **10 data mahasiswa** dalam array dengan field nama, NIM, UTS, UAS, tugas, dan nilai akhir. Nilai akhir diperoleh dari **fungsi** dengan rumus:
 
-### Deskripsi soal
+$$\text{Nilai Akhir} = 0{,}3 \times UTS + 0{,}4 \times UAS + 0{,}3 \times Tugas$$
 
-Buat program yang dapat menyimpan maksimal 10 data mahasiswa dalam
-array. Setiap mahasiswa memiliki field nama, NIM, UTS, UAS, tugas, dan
-nilai akhir. Nilai akhir dihitung dengan rumus:
+### 💻 Source Code
 
-\[ `\text{Nilai Akhir}`{=tex} = 0.3(UTS) + 0.4(UAS) + 0.3(Tugas) \]
+<details open>
+<summary><b>📄 Soal1/mahasiswa.h</b></summary>
 
-### 1. `Soal1/mahasiswa.h`
-
-``` cpp
+```cpp
 #ifndef MAHASISWA_H_INCLUDED
 #define MAHASISWA_H_INCLUDED
 
@@ -255,9 +315,12 @@ void tampilMhs(mahasiswa m);
 #endif // MAHASISWA_H_INCLUDED
 ```
 
-### 2. `Soal1/mahasiswa.cpp`
+</details>
 
-``` cpp
+<details open>
+<summary><b>📄 Soal1/mahasiswa.cpp</b></summary>
+
+```cpp
 #include <iostream>
 #include "mahasiswa.h"
 
@@ -297,9 +360,12 @@ void tampilMhs(mahasiswa m) {
 }
 ```
 
-### 3. `Soal1/main.cpp`
+</details>
 
-``` cpp
+<details open>
+<summary><b>📄 Soal1/main.cpp</b></summary>
+
+```cpp
 #include <iostream>
 #include "mahasiswa.h"
 
@@ -331,35 +397,23 @@ int main() {
 }
 ```
 
-### Penjelasan Soal 1
+</details>
 
--   `mahasiswa dataMhs[MAX_MHS]` membuat array yang dapat menampung
-    maksimal 10 mahasiswa.
--   Validasi `do-while` memastikan jumlah mahasiswa berada pada rentang
-    1--10.
--   `inputMhs()` menerima data setiap mahasiswa.
--   `hitungNilaiAkhir()` menghitung nilai akhir berdasarkan bobot UTS
-    30%, UAS 40%, dan tugas 30%.
--   `tampilMhs()` menampilkan kembali semua data mahasiswa.
+### 🔍 Penjelasan
+- `mahasiswa dataMhs[MAX_MHS]` membuat array berkapasitas 10 mahasiswa.
+- Perulangan `do-while` memastikan jumlah data berada pada rentang 1–10.
+- `hitungNilaiAkhir()` menerapkan bobot UTS 30%, UAS 40%, dan tugas 30%.
+- `getline()` memungkinkan nama mengandung spasi, sedangkan `cin.ignore()` membersihkan *newline* setelah input angka.
 
-Penggunaan `getline()` untuk nama dan NIM memungkinkan input teks yang
-memiliki spasi, terutama nama lengkap. Setelah input angka,
-`cin.ignore()` membersihkan karakter newline sebelum input teks
-berikutnya.
-
-### Cara menjalankan Soal 1
-
-Dari folder proyek utama:
-
-``` powershell
+### ▶️ Cara Menjalankan
+```powershell
 cd .\LaprakModul3\Soal1
 g++ .\main.cpp .\mahasiswa.cpp -o soal1
 .\soal1.exe
 ```
 
-**Contoh output** (input hanya ilustrasi):
-
-``` text
+### 🖥️ Contoh Output
+```text
 Jumlah mahasiswa (1-10): 2
 
 === INPUT DATA MAHASISWA ===
@@ -397,27 +451,33 @@ Nilai Tugas : 90
 Nilai Akhir : 81.5
 ```
 
-Perhitungan: - Andi: `0.3(80) + 0.4(90) + 0.3(85) = 85.5`. - Budi:
-`0.3(75) + 0.4(80) + 0.3(90) = 81.5`.
+**Verifikasi perhitungan:**
 
-![Screenshot output Soal 1](soal1.png)
-------------------------------------------------------------------------
+| Nama | Perhitungan | Nilai Akhir |
+|---|---|:--:|
+| Andi | 0,3(80) + 0,4(90) + 0,3(85) | **85,5** |
+| Budi | 0,3(75) + 0,4(80) + 0,3(90) | **81,5** |
 
-## Soal 2 --- ADT Pelajaran
+### 📸 Screenshot
+<p align="center">
+  <img src="soal1.png" alt="Screenshot output Soal 1" width="750"><br>
+  <em>Gambar 2. Screenshot program Soal 1</em>
+</p>
 
-### Deskripsi soal
+---
 
-Buat ADT `pelajaran` yang memiliki atribut `namaMapel` dan `kodeMapel`.
-Implementasi menyediakan: - `create_pelajaran()` untuk membuat dan
-mengembalikan objek `pelajaran`. - `tampil_pelajaran()` untuk
-menampilkan informasi mata pelajaran.
+<a id="soal2"></a>
+## 2️⃣ Soal 2 — ADT Pelajaran
 
-Contoh yang digunakan dalam soal adalah nama mata pelajaran
-`Struktur Data` dan kode `STD`.
+### 📝 Deskripsi
+Membuat ADT `pelajaran` dengan atribut `namaMapel` dan `kodeMapel`, fungsi `create_pelajaran()` untuk membentuk objek, serta prosedur `tampil_pelajaran()` untuk menampilkannya.
 
-### 1. `Soal2/pelajaran.h`
+### 💻 Source Code
 
-``` cpp
+<details open>
+<summary><b>📄 Soal2/pelajaran.h</b></summary>
+
+```cpp
 #ifndef PELAJARAN_H_INCLUDED
 #define PELAJARAN_H_INCLUDED
 
@@ -435,9 +495,12 @@ void tampil_pelajaran(pelajaran pel);
 #endif // PELAJARAN_H_INCLUDED
 ```
 
-### 2. `Soal2/pelajaran.cpp`
+</details>
 
-``` cpp
+<details open>
+<summary><b>📄 Soal2/pelajaran.cpp</b></summary>
+
+```cpp
 #include <iostream>
 #include "pelajaran.h"
 
@@ -458,9 +521,12 @@ void tampil_pelajaran(pelajaran pel) {
 }
 ```
 
-### 3. `Soal2/main.cpp`
+</details>
 
-``` cpp
+<details open>
+<summary><b>📄 Soal2/main.cpp</b></summary>
+
+```cpp
 #include <iostream>
 #include "pelajaran.h"
 
@@ -477,52 +543,49 @@ int main() {
 }
 ```
 
-### Penjelasan Soal 2
+</details>
 
--   `struct pelajaran` mendefinisikan tipe data dengan dua atribut
-    berbasis `string`.
--   `create_pelajaran()` mengisi atribut objek dari parameter dan
-    mengembalikan objek tersebut.
--   `tampil_pelajaran()` menampilkan nama dan kode mata pelajaran.
--   `main()` membuat data contoh, memanggil fungsi pembentuk objek,
-    kemudian menampilkan hasilnya.
+### 🔍 Penjelasan
+- `struct pelajaran` mendefinisikan tipe dengan dua atribut bertipe `string`.
+- `create_pelajaran()` berperan sebagai **konstruktor** ADT: mengisi atribut lalu mengembalikan objek.
+- `tampil_pelajaran()` termasuk primitif **baca/tulis** untuk menampilkan data.
 
-### Cara menjalankan Soal 2
-
-``` powershell
-cd ..\Soal2
+### ▶️ Cara Menjalankan
+```powershell
+cd .\LaprakModul3\Soal2
 g++ .\main.cpp .\pelajaran.cpp -o soal2
 .\soal2.exe
 ```
 
-Perintah `cd ..\Soal2` berlaku jika terminal sedang berada di folder
-`LaprakModul3\Soal1`. Jika terminal berada di folder proyek utama,
-gunakan `cd .\LaprakModul3\Soal2`.
-
-**Contoh output:**
-
-``` text
+### 🖥️ Contoh Output
+```text
 Nama Mata Pelajaran : Struktur Data
 Kode Mata Pelajaran : STD
 ```
 
-![Screenshot output Soal 2](soal2.png)
+### 📸 Screenshot
+<p align="center">
+  <img src="soal2.png" alt="Screenshot output Soal 2" width="750"><br>
+  <em>Gambar 3. Screenshot program Soal 2</em>
+</p>
 
-------------------------------------------------------------------------
+---
 
-## Soal 3 --- Array 2D dan Pointer
+<a id="soal3"></a>
+## 3️⃣ Soal 3 — Array 2D dan Pointer
 
-### Deskripsi soal
+### 📝 Deskripsi
+Program menggunakan dua array integer 2D berukuran 3×3 dan dua pointer integer, dengan prosedur untuk:
+1. menampilkan isi array 2D;
+2. menukar elemen dua array pada posisi tertentu;
+3. menukar nilai variabel yang ditunjuk oleh dua pointer.
 
-Buat program yang menggunakan: 1. Dua array integer dua dimensi
-berukuran 3 × 3. 2. Dua pointer integer. 3. Prosedur untuk menampilkan
-isi array dua dimensi. 4. Prosedur untuk menukar elemen dari dua array
-pada posisi yang sama. 5. Prosedur untuk menukar nilai dua variabel yang
-ditunjuk oleh pointer.
+### 💻 Source Code
 
-### 1. `Soal3/arraypointer.h`
+<details open>
+<summary><b>📄 Soal3/arraypointer.h</b></summary>
 
-``` cpp
+```cpp
 #ifndef ARRAYPOINTER_H_INCLUDED
 #define ARRAYPOINTER_H_INCLUDED
 
@@ -541,9 +604,12 @@ void tukarPointer(int *p1, int *p2);
 #endif // ARRAYPOINTER_H_INCLUDED
 ```
 
-### 2. `Soal3/arraypointer.cpp`
+</details>
 
-``` cpp
+<details open>
+<summary><b>📄 Soal3/arraypointer.cpp</b></summary>
+
+```cpp
 #include <iostream>
 #include "arraypointer.h"
 
@@ -574,9 +640,12 @@ void tukarPointer(int *p1, int *p2) {
 }
 ```
 
-### 3. `Soal3/main.cpp`
+</details>
 
-``` cpp
+<details open>
+<summary><b>📄 Soal3/main.cpp</b></summary>
+
+```cpp
 #include <iostream>
 #include "arraypointer.h"
 
@@ -630,41 +699,23 @@ int main() {
 }
 ```
 
-### Penjelasan Soal 3
+</details>
 
--   `tampilArray()` menggunakan perulangan bersarang untuk menampilkan
-    seluruh elemen array 3 × 3.
--   `tukarArray()` menggunakan variabel sementara `temp` untuk menukar
-    elemen pada indeks yang diberikan.
--   Indeks C++ dimulai dari `0`. Karena itu, pemanggilan
-    `tukarArray(array1, array2, 1, 1)` menukar elemen tengah dari kedua
-    array, yaitu `5` dan `14`.
--   `p1` menunjuk ke variabel `a`, sedangkan `p2` menunjuk ke variabel
-    `b`.
--   `tukarPointer()` menukar nilai yang ditunjuk melalui operator
-    dereferensi `*`, bukan menukar alamat pointer.
+### 🔍 Penjelasan
+- `tampilArray()` menampilkan elemen array dengan perulangan bersarang.
+- `tukarArray()` memakai variabel sementara `temp`. Pemanggilan dengan indeks `(1, 1)` menukar elemen tengah, yaitu `5` dan `14`.
+- `p1` menunjuk ke `a` dan `p2` menunjuk ke `b`.
+- `tukarPointer()` menukar **nilai** yang ditunjuk, bukan alamat yang disimpan pointer.
 
-### Cara menjalankan Soal 3
-
-Jika terminal sedang berada di `LaprakModul3\Soal2`:
-
-``` powershell
-cd ..\Soal3
-g++ .\main.cpp .\arraypointer.cpp -o soal3
-.\soal3.exe
-```
-
-Jika terminal berada di folder proyek utama:
-
-``` powershell
+### ▶️ Cara Menjalankan
+```powershell
 cd .\LaprakModul3\Soal3
 g++ .\main.cpp .\arraypointer.cpp -o soal3
 .\soal3.exe
 ```
 
-**Contoh output:**
-
-``` text
+### 🖥️ Contoh Output
+```text
 === ARRAY SEBELUM DITUKAR ===
 
 Array 1:
@@ -698,44 +749,43 @@ Nilai a = 200
 Nilai b = 100
 ```
 
-Output tersebut memperlihatkan bahwa hanya elemen pada posisi yang
-dipilih yang bertukar, sedangkan elemen array lainnya tetap. Pada bagian
-pointer, nilai `a` dan `b` bertukar melalui dereferensi pointer.
+### 📸 Screenshot
+<p align="center">
+  <img src="soal3.png" alt="Screenshot output Soal 3" width="750"><br>
+  <em>Gambar 4. Screenshot program Soal 3</em>
+</p>
 
-![Screenshot output Soal 3](soal3.png)
+---
 
-------------------------------------------------------------------------
+<a id="kesimpulan"></a>
+## ✅ Kesimpulan
 
-## Kesimpulan
+1. **ADT** menyatukan tipe data dengan operasi dasarnya sehingga program lebih terstruktur.
+2. Pemisahan ke file **`.h`**, **`.cpp`**, dan **`main.cpp`** membuat spesifikasi, implementasi, dan pengujian memiliki peran yang jelas, sehingga kode lebih mudah dibaca, dipelihara, dan digunakan kembali.
+3. Pada **Guided**, ADT mahasiswa digunakan untuk menerima data dan menghitung rata-rata dua nilai.
+4. Pada **Soal 1**, array of `struct` menyimpan hingga 10 data mahasiswa, dan fungsi menghitung nilai akhir berbobot.
+5. Pada **Soal 2**, ADT pelajaran menunjukkan penerapan konstruktor dan prosedur tampil.
+6. Pada **Soal 3**, perulangan bersarang menampilkan array 2D, sedangkan variabel sementara dan dereferensi pointer digunakan untuk menukar nilai.
 
-Berdasarkan praktikum Modul 3, ADT membantu memisahkan definisi tipe
-data, deklarasi operasi, dan implementasi program. File header (`.h`)
-berfungsi sebagai antarmuka, file implementasi (`.cpp`) berisi logika
-fungsi/prosedur, dan `main.cpp` menjadi driver untuk menguji program.
+<a id="penutup"></a>
+## 🙏 Penutup
 
-Pada bagian Guided, ADT mahasiswa digunakan untuk menerima NIM dan dua
-nilai, lalu menghitung rata-ratanya. Pada Unguided Soal 1, struktur data
-mahasiswa dan array digunakan untuk menyimpan beberapa data serta
-menghitung nilai akhir berdasarkan bobot. Pada Soal 2, fungsi pembentuk
-objek dan fungsi tampilan diterapkan pada ADT pelajaran. Pada Soal 3,
-perulangan digunakan untuk menampilkan array dua dimensi, variabel
-sementara digunakan untuk menukar elemen, dan dereferensi pointer
-digunakan untuk menukar nilai dua variabel.
+Demikian laporan praktikum Modul 3 tentang *Abstract Data Type* ini disusun. Melalui praktikum ini, penulis mempelajari cara merancang tipe data beserta operasinya serta membagi program C++ ke dalam beberapa file. Laporan ini masih memiliki kekurangan, sehingga kritik dan saran yang membangun sangat diharapkan. Semoga laporan ini bermanfaat sebagai bahan belajar Struktur Data.
 
-Dengan latihan ini, konsep `struct`, prototype fungsi, implementasi
-fungsi, array, dan pointer dapat dipraktikkan dalam struktur program C++
-yang terpisah dan lebih terorganisasi.
+<a id="pustaka"></a>
+## 📚 Daftar Pustaka
 
-## Daftar Pustaka
+1. Modul Praktikum Struktur Data. *Modul 3: Abstract Data Type (ADT)*. Fakultas Informatika, Telkom University.
+2. Microsoft Learn. *Header files (C++)*. https://learn.microsoft.com/en-us/cpp/cpp/header-files-cpp
+3. Microsoft Learn. *struct (C++)*. https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
+4. cppreference.com. *Functions*. https://en.cppreference.com/w/cpp/language/functions
+5. Microsoft Learn. *Arrays (C++)*. https://learn.microsoft.com/en-us/cpp/cpp/arrays-cpp
+6. Microsoft Learn. *Raw pointers (C++)*. https://learn.microsoft.com/en-us/cpp/cpp/raw-pointers
 
-1.  **Modul Praktikum Struktur Data.** *Modul 3: Abstract Data Type
-    (ADT)*, bagian 3.1 "Abstract Data Type (ADT)" dan 3.2 "Latihan".
-    Materi praktikum yang diberikan pada perkuliahan.
-2.  Microsoft Learn. *Header Files (C++)*.
-    https://learn.microsoft.com/en-us/cpp/cpp/header-files-cpp
-3.  cppreference.com. *Function declaration*.
-    https://en.cppreference.com/w/cpp/language/function
-4.  Microsoft Learn. *Struct (C++)*.
-    https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
+---
 
-------------------------------------------------------------------------
+<div align="center">
+
+[⬆️ Kembali ke atas](#top)
+
+</div>
